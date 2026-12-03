@@ -6,6 +6,8 @@ MVP 阶段直接进程内调用 predict.py（不起两个服务）。
 
 启动：streamlit run src/demo/streamlit_app.py
 """
+import csv
+import io
 import json
 import sys
 from datetime import datetime, timezone
@@ -20,7 +22,70 @@ from src.models.predict import predict, FEATURE_RANGES
 from src.models.explain import FEATURE_LABELS_ZH
 from src.api.fhir import build_risk_assessment
 
+# ===== 高风险人群登记簿：进程内持久化到项目目录（Streamlit 无浏览器 localStorage）=====
+# 仅存合成样例的演示记录，不含任何真实患者数据。
+_LEDGER_PATH = Path(__file__).resolve().parents[2] / "reports" / "highrisk_ledger.json"
+_MAX_LEDGER = 50
+_LV_ZH = {"high": "高风险", "medium": "中风险", "low": "低风险"}
+
+
+def _load_ledger():
+    try:
+        if _LEDGER_PATH.exists():
+            data = json.loads(_LEDGER_PATH.read_text(encoding="utf-8"))
+            return data if isinstance(data, list) else []
+    except Exception:
+        pass
+    return []
+
+
+def _save_ledger(rows):
+    try:
+        _LEDGER_PATH.parent.mkdir(parents=True, exist_ok=True)
+        _LEDGER_PATH.write_text(json.dumps(rows[:_MAX_LEDGER], ensure_ascii=False, indent=2),
+                                encoding="utf-8")
+    except Exception as exc:
+        st.caption(f"登记簿写入失败：{exc}")
+
+
+def _record_risk(rows, result, pid, auto):
+    """入簿一条。auto=True 时按网页版规则去重：同患者同风险已在簿首则跳过。"""
+    risk = result["sepsis_risk"]
+    if auto and rows and rows[0].get("pid") == pid \
+            and abs(float(rows[0].get("risk", -1)) - risk) < 1e-9:
+        return rows
+    facs = result.get("top_factors") or []
+    top1 = "—"
+    if facs:
+        f0 = facs[0]
+        sv = float(f0.get("shap_value", 0.0))
+        lbl = f0.get("label_zh") or f0.get("feature") or "—"
+        top1 = f"{lbl}（{'+' if sv >= 0 else ''}{sv:.4f}）"
+    rows.insert(0, {
+        "pid": pid, "risk": risk, "level": result["alert_level"],
+        "thr": result["decision_threshold"], "time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        "top1": top1, "src": "自动" if auto else "手动",
+    })
+    return rows[:_MAX_LEDGER]
+
+
+def _ledger_csv_bytes(rows):
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow(["患者ID", "风险", "等级", "决策阈值", "标识时间", "主要推动因子", "来源"])
+    for r in rows:
+        writer.writerow([
+            r.get("pid", ""), f"{float(r.get('risk', 0)) * 100:.2f}%",
+            _LV_ZH.get(r.get("level"), r.get("level", "")), r.get("thr", ""),
+            r.get("time", ""), r.get("top1", ""), r.get("src", ""),
+        ])
+    return ("\ufeff" + buf.getvalue()).encode("utf-8")
+
+
 st.set_page_config(page_title="MedGuard-ICU 脓毒症相关风险预警", layout="wide")
+if "ledger" not in st.session_state:
+    st.session_state.ledger = _load_ledger()
+
 st.title("MedGuard-ICU｜脓毒症相关急性生理恶化预警原型")
 _ds_tag = {"synthetic": "合成数据演示", "challenge2019": "Challenge 2019 真实数据（v1）",
            "challenge2019_v2": "Challenge 2019 真实数据（v2 增强版）"}.get(DATASET, DATASET)
@@ -111,13 +176,26 @@ pid = st.sidebar.text_input("患者 ID", "P00123")
 
 result = predict(features)
 risk = result["sepsis_risk"]
+level = result["alert_level"]
+
+# 高风险自动标识 + 自动入簿。
+# Streamlit 每次交互都会整页重跑，用签名去重：同一 pid+风险+等级只自动入簿一次，
+# 参数被改动产生新结果时才会再次入簿（与网页版"同患者同风险已在簿首不重复"一致）。
+_auto_sig = (pid, round(risk, 9), level)
+if level == "high" and st.session_state.get("_last_auto_sig") != _auto_sig:
+    st.session_state.ledger = _record_risk(st.session_state.ledger, result, pid, True)
+    _save_ledger(st.session_state.ledger)
+    st.session_state._last_auto_sig = _auto_sig
+elif level != "high":
+    st.session_state._last_auto_sig = None
 
 col1, col2 = st.columns([1, 2])
 with col1:
     st.metric("脓毒症相关恶化风险", f"{risk:.1%}")
-    level = result["alert_level"]
     color = {"high": "🔴", "medium": "🟠", "low": "🟢"}.get(level, "⚪")
     st.write(f"{color} 告警等级：**{level}**")
+    if level == "high":
+        st.error("🚨 已标识为高风险人群，并自动登记入簿（见下方登记簿）")
     st.write(f"决策阈值：{result['decision_threshold']}")
     st.caption(f"模型版本：{result['model_version']}")
 with col2:
@@ -142,3 +220,51 @@ ra = build_risk_assessment(pid, risk, datetime.now(timezone.utc),
 st.code(json.dumps(ra, ensure_ascii=False, indent=2), language="json")
 st.caption("这是差异化亮点：模型输出被封装成临床系统可消费的标准资源；"
            "其中 basis 字段直接引用上方 SHAP 的主要依据，做到解释—依据—接口三者一致。")
+
+# ===== 高风险人群登记簿（与网页版同款功能）=====
+st.divider()
+st.subheader(f"高风险人群登记簿 · 已标识 {len(st.session_state.ledger)} 人")
+st.caption("预测为「高风险」时自动标识并入簿；也可手动登记当前结果。"
+           "记录仅保存在本机项目的 reports 目录，为合成样例，不含任何真实患者数据。"
+           f"最多保留 {_MAX_LEDGER} 条。")
+
+_ledger = st.session_state.ledger
+btn_col1, btn_col2, btn_col3 = st.columns([1, 1, 1])
+with btn_col1:
+    if st.button("登记当前结果", width="stretch"):
+        st.session_state.ledger = _record_risk(st.session_state.ledger, result, pid, False)
+        _save_ledger(st.session_state.ledger)
+        st.rerun()
+with btn_col2:
+    st.download_button("导出 CSV", data=_ledger_csv_bytes(_ledger),
+                       file_name="高风险人群登记.csv", mime="text/csv",
+                       width="stretch", disabled=not _ledger)
+with btn_col3:
+    if st.button("清空登记簿", width="stretch"):
+        st.session_state.ledger = []
+        st.session_state._last_auto_sig = None
+        _save_ledger([])
+        st.rerun()
+
+if not _ledger:
+    st.info("暂无记录。运行预测并把体温调到 38℃ 以上可触发高风险自动标识。")
+else:
+    import pandas as pd
+    _rows = [{
+        "患者 ID": r.get("pid", ""),
+        "风险": f"{float(r.get('risk', 0)) * 100:.1f}%",
+        "等级": _LV_ZH.get(r.get("level"), r.get("level", "")),
+        "标识时间": r.get("time", ""),
+        "主要推动因子": r.get("top1", ""),
+        "来源": r.get("src", ""),
+    } for r in _ledger]
+    st.dataframe(pd.DataFrame(_rows), width="stretch", hide_index=True)
+    # 单条删除：用下拉选择序号
+    _del_idx = st.selectbox("删除指定记录", options=range(len(_ledger)),
+                            format_func=lambda i: f"#{i + 1}  {_ledger[i].get('pid', '')}  "
+                                                  f"{_ledger[i].get('time', '')}",
+                            key="ledger_del_sel")
+    if st.button("删除选中记录"):
+        st.session_state.ledger.pop(_del_idx)
+        _save_ledger(st.session_state.ledger)
+        st.rerun()
