@@ -1,0 +1,176 @@
+{
+  "question": "M-C11 严格判据: *_fill 是否主要编码「距上次测量小时数」捷径",
+  "dataset": "challenge2019_v2",
+  "scope": "验证集（n=5865），非主测试集，非主评估，非榜单",
+  "split": {
+    "train": 27370,
+    "val": 5865,
+    "test_identity_asserted_only": 5866
+  },
+  "seed": 42,
+  "control_variable": "34 个 *_gap = 严格距上次测量小时数（从 psv 逐例重算，哨兵 9999=从未测过）",
+  "gap_stats": {
+    "sentinel_cells": 540735,
+    "total_cells": 1129990,
+    "sentinel_share": 0.4785,
+    "median_gap_non_sentinel": 3.0,
+    "definition": "t=预警时刻(idx)，lo=max(0,t-6)，past=df[:lo]，gap=lo-最后非NaN位置j（小时）；从未测过=9999"
+  },
+  "groups": {
+    "full70": {
+      "n_features": 70,
+      "best_iteration": 234,
+      "AUROC": 0.8158,
+      "AUPRC": 0.3456,
+      "Brier": 0.05,
+      "fill_gain_share": 0.7419,
+      "gap_gain_share": 0.0,
+      "top10_gain": [
+        [
+          "Lactate_fill",
+          3871.600157260895
+        ],
+        [
+          "Phosphate_fill",
+          3455.1703057289124
+        ],
+        [
+          "FiO2_fill",
+          3390.288294315338
+        ],
+        [
+          "Resp_fill",
+          2377.1408216953278
+        ],
+        [
+          "Calcium_fill",
+          1767.0296001434326
+        ],
+        [
+          "SBP_winmax",
+          1760.5345888137817
+        ],
+        [
+          "Temp_winmax",
+          1709.7989780902863
+        ],
+        [
+          "PTT_fill",
+          1610.5469679832458
+        ],
+        [
+          "BUN_fill",
+          1573.1927943229675
+        ],
+        [
+          "Temp_fill",
+          1527.0091483592987
+        ]
+      ]
+    },
+    "full70_plus_gap34": {
+      "n_features": 104,
+      "best_iteration": 282,
+      "AUROC": 0.8799,
+      "AUPRC": 0.5934,
+      "Brier": 0.0379,
+      "fill_gain_share": 0.3948,
+      "gap_gain_share": 0.432,
+      "top10_gain": [
+        [
+          "Lactate_gap",
+          10478.72433423996
+        ],
+        [
+          "Phosphate_gap",
+          5161.343455553055
+        ],
+        [
+          "FiO2_fill",
+          2595.782470703125
+        ],
+        [
+          "Lactate_fill",
+          2492.918924331665
+        ],
+        [
+          "AST_gap",
+          2084.0586457252502
+        ],
+        [
+          "FiO2_winmax",
+          1941.5888533592224
+        ],
+        [
+          "Resp_fill",
+          1920.5485451221466
+        ],
+        [
+          "PTT_gap",
+          1625.3699085712433
+        ],
+        [
+          "Bilirubin_total_gap",
+          1346.1130936145782
+        ],
+        [
+          "Phosphate_fill",
+          1326.1615419387817
+        ]
+      ]
+    },
+    "gap36": {
+      "n_features": 36,
+      "best_iteration": 138,
+      "AUROC": 0.8553,
+      "AUPRC": 0.5845,
+      "Brier": 0.0382,
+      "fill_gain_share": 0.0,
+      "gap_gain_share": 0.9737,
+      "top10_gain": [
+        [
+          "Lactate_gap",
+          13960.573563814163
+        ],
+        [
+          "Phosphate_gap",
+          5573.790448665619
+        ],
+        [
+          "FiO2_gap",
+          4187.917243480682
+        ],
+        [
+          "PTT_gap",
+          3402.134075641632
+        ],
+        [
+          "AST_gap",
+          2848.2555441856384
+        ],
+        [
+          "Bilirubin_total_gap",
+          1989.2376816272736
+        ],
+        [
+          "SaO2_gap",
+          1637.273110628128
+        ],
+        [
+          "PaCO2_gap",
+          1591.2148995399475
+        ],
+        [
+          "SBP_gap",
+          1489.5940628051758
+        ],
+        [
+          "Alkalinephos_gap",
+          1295.5475997924805
+        ]
+      ]
+    }
+  },
+  "seed_note": "所有组同 seed=42、同 MODEL_PARAMS、同早停规则，只有特征集不同",
+  "discipline": "测试集 5866 例只读 subject 做切分身份断言，未读其 psv、未训练、未评估"
+}

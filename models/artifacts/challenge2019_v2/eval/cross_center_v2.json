@@ -1,0 +1,27 @@
+{
+  "dataset": "challenge2019_v2",
+  "note": "跨中心 A↔B 验证：独立诊断，非官方榜单、非主测试集评估。",
+  "results": [
+    {
+      "direction": "A_train__B_test",
+      "n_train": 16787,
+      "n_test": 16448,
+      "prevalence_test": 0.0418,
+      "best_iteration": 165,
+      "AUROC": 0.7697,
+      "AUPRC": 0.1898,
+      "Brier": 0.0371
+    },
+    {
+      "direction": "B_train__A_test",
+      "n_train": 16448,
+      "n_test": 16787,
+      "prevalence_test": 0.0705,
+      "best_iteration": 61,
+      "AUROC": 0.7588,
+      "AUPRC": 0.2038,
+      "Brier": 0.0616
+    }
+  ],
+  "AUROC_gap": 0.0109
+}

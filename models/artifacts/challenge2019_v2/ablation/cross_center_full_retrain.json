@@ -1,0 +1,41 @@
+{
+  "question": "S-B5：早停后仅用 85% 源中心训练，与主结果口径不可比；用 best_iter 在整个源中心重训后对照",
+  "dataset": "challenge2019_v2",
+  "scope": "验证性补充诊断，非主评估、非榜单；剔除主测试集 5866 例后 33235 例",
+  "discipline": [
+    "不覆盖 eval/cross_center_v2.json；主口径 0.7697 / 0.7588 零改动",
+    "不重新评估主测试集、不改动 v1/v2 主模型、不新增数据集开关",
+    "best_iteration 直接复用主产物落盘值，不重跑早停"
+  ],
+  "results": [
+    {
+      "direction": "A_train__B_test",
+      "n_train_full": 16787,
+      "n_train_baseline_85pct": 16787,
+      "n_test": 16448,
+      "prevalence_test": 0.0418,
+      "best_iteration_reused": 165,
+      "AUROC": 0.7794,
+      "AUPRC": 0.2133,
+      "Brier": 0.0366,
+      "baseline_AUROC_85pct": 0.7697,
+      "AUROC_delta_vs_baseline": 0.0097
+    },
+    {
+      "direction": "B_train__A_test",
+      "n_train_full": 16448,
+      "n_train_baseline_85pct": 16448,
+      "n_test": 16787,
+      "prevalence_test": 0.0705,
+      "best_iteration_reused": 61,
+      "AUROC": 0.7691,
+      "AUPRC": 0.2146,
+      "Brier": 0.0612,
+      "baseline_AUROC_85pct": 0.7588,
+      "AUROC_delta_vs_baseline": 0.0103
+    }
+  ],
+  "AUROC_gap_full": 0.0103,
+  "AUROC_gap_baseline": 0.0109,
+  "note": "本表仅用于说明 S-B5 的口径差异量级，不得写入主结果表或作为对外性能数字。"
+}

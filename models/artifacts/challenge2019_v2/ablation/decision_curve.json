@@ -1,0 +1,420 @@
+{
+  "scope": "validation set (n=5865), non-primary evaluation, not clinical advice",
+  "n_val": 5865,
+  "prevalence_val": 0.0636,
+  "decision_threshold": 0.0378,
+  "formula": "NB = TP/N - FP/N * pt/(1-pt)",
+  "control_variable_note": "pt = threshold probability, cost-benefit ratio of FP to TP",
+  "key_points": [
+    {
+      "threshold_probability": 0.01,
+      "NB_model": 0.05383,
+      "NB_treat_all": 0.05414,
+      "NB_treat_none": 0.0
+    },
+    {
+      "threshold_probability": 0.02,
+      "NB_model": 0.0471,
+      "NB_treat_all": 0.04449,
+      "NB_treat_none": 0.0
+    },
+    {
+      "threshold_probability": 0.04,
+      "NB_model": 0.03835,
+      "NB_treat_all": 0.02458,
+      "NB_treat_none": 0.0
+    },
+    {
+      "threshold_probability": 0.05,
+      "NB_model": 0.03445,
+      "NB_treat_all": 0.01431,
+      "NB_treat_none": 0.0
+    },
+    {
+      "threshold_probability": 0.1,
+      "NB_model": 0.02241,
+      "NB_treat_all": -0.04045,
+      "NB_treat_none": 0.0
+    },
+    {
+      "threshold_probability": 0.15,
+      "NB_model": 0.01647,
+      "NB_treat_all": -0.10165,
+      "NB_treat_none": 0.0
+    },
+    {
+      "threshold_probability": 0.2,
+      "NB_model": 0.01364,
+      "NB_treat_all": -0.1705,
+      "NB_treat_none": 0.0
+    },
+    {
+      "threshold_probability": 0.3,
+      "NB_model": 0.00926,
+      "NB_treat_all": -0.33772,
+      "NB_treat_none": 0.0
+    }
+  ],
+  "full_scan": [
+    {
+      "pt": 0.005,
+      "model": 0.05887,
+      "treat_all": 0.05889,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.01,
+      "model": 0.05383,
+      "treat_all": 0.05414,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.015,
+      "model": 0.05038,
+      "treat_all": 0.04934,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.02,
+      "model": 0.0471,
+      "treat_all": 0.04449,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.025,
+      "model": 0.04387,
+      "treat_all": 0.03959,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.03,
+      "model": 0.042,
+      "treat_all": 0.03464,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.035,
+      "model": 0.0408,
+      "treat_all": 0.02963,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.04,
+      "model": 0.03835,
+      "treat_all": 0.02458,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.045,
+      "model": 0.03602,
+      "treat_all": 0.01947,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.05,
+      "model": 0.03445,
+      "treat_all": 0.01431,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.055,
+      "model": 0.0326,
+      "treat_all": 0.0091,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.06,
+      "model": 0.03122,
+      "treat_all": 0.00383,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.065,
+      "model": 0.02985,
+      "treat_all": -0.0015,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.07,
+      "model": 0.02829,
+      "treat_all": -0.00688,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.075,
+      "model": 0.02652,
+      "treat_all": -0.01233,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.08,
+      "model": 0.02572,
+      "treat_all": -0.01783,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.085,
+      "model": 0.02515,
+      "treat_all": -0.02339,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.09,
+      "model": 0.02413,
+      "treat_all": -0.02901,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.095,
+      "model": 0.0231,
+      "treat_all": -0.0347,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.1,
+      "model": 0.02241,
+      "treat_all": -0.04045,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.105,
+      "model": 0.02232,
+      "treat_all": -0.04626,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.11,
+      "model": 0.02198,
+      "treat_all": -0.05214,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.115,
+      "model": 0.02108,
+      "treat_all": -0.05808,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.12,
+      "model": 0.02055,
+      "treat_all": -0.06409,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.125,
+      "model": 0.01968,
+      "treat_all": -0.07017,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.13,
+      "model": 0.01905,
+      "treat_all": -0.07632,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.135,
+      "model": 0.01809,
+      "treat_all": -0.08255,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.14,
+      "model": 0.01735,
+      "treat_all": -0.08884,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.145,
+      "model": 0.01691,
+      "treat_all": -0.09521,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.15,
+      "model": 0.01647,
+      "treat_all": -0.10165,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.155,
+      "model": 0.01567,
+      "treat_all": -0.10817,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.16,
+      "model": 0.01581,
+      "treat_all": -0.11476,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.165,
+      "model": 0.01513,
+      "treat_all": -0.12144,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.17,
+      "model": 0.01431,
+      "treat_all": -0.1282,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.175,
+      "model": 0.014,
+      "treat_all": -0.13503,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.18,
+      "model": 0.01373,
+      "treat_all": -0.14195,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.185,
+      "model": 0.014,
+      "treat_all": -0.14896,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.19,
+      "model": 0.01389,
+      "treat_all": -0.15605,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.195,
+      "model": 0.01386,
+      "treat_all": -0.16323,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.2,
+      "model": 0.01364,
+      "treat_all": -0.1705,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.205,
+      "model": 0.01362,
+      "treat_all": -0.17786,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.21,
+      "model": 0.01255,
+      "treat_all": -0.18532,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.215,
+      "model": 0.01274,
+      "treat_all": -0.19287,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.22,
+      "model": 0.01233,
+      "treat_all": -0.20052,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.225,
+      "model": 0.0121,
+      "treat_all": -0.20826,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.23,
+      "model": 0.01183,
+      "treat_all": -0.21611,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.235,
+      "model": 0.01224,
+      "treat_all": -0.22406,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.24,
+      "model": 0.01207,
+      "treat_all": -0.23211,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.245,
+      "model": 0.01162,
+      "treat_all": -0.24027,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.25,
+      "model": 0.01103,
+      "treat_all": -0.24854,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.255,
+      "model": 0.01038,
+      "treat_all": -0.25692,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.26,
+      "model": 0.01008,
+      "treat_all": -0.26541,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.265,
+      "model": 0.00963,
+      "treat_all": -0.27402,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.27,
+      "model": 0.00975,
+      "treat_all": -0.28274,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.275,
+      "model": 0.00942,
+      "treat_all": -0.29159,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.28,
+      "model": 0.0091,
+      "treat_all": -0.30056,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.285,
+      "model": 0.00892,
+      "treat_all": -0.30965,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.29,
+      "model": 0.00903,
+      "treat_all": -0.31888,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.295,
+      "model": 0.00915,
+      "treat_all": -0.32823,
+      "treat_none": 0.0
+    },
+    {
+      "pt": 0.3,
+      "model": 0.00926,
+      "treat_all": -0.33772,
+      "treat_none": 0.0
+    }
+  ]
+}

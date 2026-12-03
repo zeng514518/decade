@@ -1,0 +1,34 @@
+{
+  "dataset": "challenge2019",
+  "warning": "Challenge 2019真实数据，本地患者级切分评估（非官方隐藏测试集、非榜单成绩）。指标可对外表述，但须注明评估口径；AUPRC 低于合成版系患病率效应，非模型退步。",
+  "n_test": 5866,
+  "prevalence": 0.0561,
+  "threshold": 0.0383,
+  "AUROC": 0.714,
+  "AUPRC": 0.1408,
+  "Brier": 0.0512,
+  "brier_decomposition": {
+    "BS": 0.0512,
+    "reliability": 0.0002,
+    "resolution": 0.0012,
+    "uncertainty": 0.0529,
+    "recon_check": 0.0519,
+    "prevalence": 0.0561
+  },
+  "threshold_selection": {
+    "selected_on": "validation",
+    "rule": "max precision subject to sensitivity>=0.80",
+    "seed": 42,
+    "validation_sensitivity": 0.807,
+    "validation_precision": 0.0794,
+    "validation_n": 5865
+  },
+  "false_positive_total": 3561,
+  "leakage_audit": {
+    "PASS": 11,
+    "MISSING": 1
+  },
+  "test_index_source": "saved:test_indices.npy",
+  "model_version": "v1.0-challenge2019",
+  "seed": 42
+}

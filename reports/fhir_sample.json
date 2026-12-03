@@ -1,0 +1,72 @@
+{
+  "resourceType": "RiskAssessment",
+  "id": "ra-sepsis-DEMO-P001",
+  "status": "final",
+  "code": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "91302008",
+        "display": "Sepsis-associated risk (physiology-only surrogate, not a diagnosis)"
+      }
+    ],
+    "text": "Acute physiological deterioration associated with sepsis (sepsis-surrogate; physiology-only)"
+  },
+  "subject": {
+    "reference": "Patient/DEMO-P001"
+  },
+  "occurrenceDateTime": "2026-11-28T21:00:00Z",
+  "method": {
+    "text": "MedGuard-ICU LightGBM v2.0-challenge2019 (physiology-only)"
+  },
+  "basis": [
+    {
+      "identifier": {
+        "system": "urn:medguard:model-feature",
+        "value": "Bilirubin_direct_winmax"
+      },
+      "display": "直接胆红素(6h最大值) (Bilirubin_direct_winmax, SHAP -0.6128)"
+    },
+    {
+      "identifier": {
+        "system": "urn:medguard:model-feature",
+        "value": "FiO2_fill"
+      },
+      "display": "吸入氧浓度(历史回填) (FiO2_fill, SHAP +0.4975)"
+    },
+    {
+      "identifier": {
+        "system": "urn:medguard:model-feature",
+        "value": "EtCO2_winmax"
+      },
+      "display": "呼气末二氧化碳(6h最大值) (EtCO2_winmax, SHAP +0.3942)"
+    }
+  ],
+  "prediction": [
+    {
+      "outcome": {
+        "text": "Sepsis-associated acute physiological deterioration within 6h (physiology-only surrogate, not a diagnosis)"
+      },
+      "probabilityDecimal": 0.2886,
+      "qualitativeRisk": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/risk-probability",
+            "code": "high"
+          }
+        ]
+      },
+      "whenPeriod": {
+        "start": "2026-11-28T21:00:00Z",
+        "end": "2026-11-29T03:00:00Z"
+      },
+      "rationale": "Bilirubin_direct_winmax (decrease_risk, SHAP -0.6128); FiO2_fill (increase_risk, SHAP +0.4975); EtCO2_winmax (increase_risk, SHAP +0.3942)"
+    }
+  ],
+  "mitigation": "复查乳酸、血培养，评估抗生素与血流动力学（演示建议）",
+  "note": [
+    {
+      "text": "研究原型，非医疗器械，不可用于临床决策。"
+    }
+  ]
+}
