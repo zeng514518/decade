@@ -104,7 +104,7 @@ predict.py ──┬──► FastAPI /predict          （概率 + 告警分级
 
 ---
 
-> 🌐 **在线演示**：https://medguard-web.app.workbuddy.host/?sharecode=GJP2CCR676 （纯网页版，无需本地环境；滑块交互 + SHAP 解释 + FHIR 报文）
+> 🌐 **在线演示**：https://medguard-web.app.workbuddy.host/?sharecode=GJP2CCR67 （纯网页版，无需本地环境；滑块交互 + SHAP 解释 + FHIR 报文）
 
 
 
