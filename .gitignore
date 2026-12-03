@@ -1,0 +1,40 @@
+# ============================================================
+# MedGuard-ICU · GitHub 仓库 .gitignore
+# 隐私红线：真实患者数据永不入库
+# ============================================================
+
+# 真实数据目录整体排除（Challenge 2019 的 40336 个 psv、处理后派生、合成数据全在这里）
+data/
+
+# 真实数据版假阳性个案明细（含去标识化 subject_id，个体级样本）
+models/artifacts/challenge2019/eval/false_positive_review.csv
+models/artifacts/challenge2019_v2/eval/false_positive_review.csv
+
+# 大模型二进制（feature_list.json / threshold.json 可提交）
+models/artifacts/model.txt
+*.pkl
+*.joblib
+
+# 虚拟环境
+.venv/
+venv/
+env/
+ENV/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# IDE / 系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# 本地凭据（绝不入库）
+.env
+*.key
