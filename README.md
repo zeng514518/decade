@@ -1,4 +1,4 @@
-[# MedGuard-ICU · ICU 脓毒症相关急性生理恶化早期预警原型
+# MedGuard-ICU · ICU 脓毒症相关急性生理恶化早期预警原型
 
 > 研究原型 / 作品集演示，**非医疗器械，不可用于任何临床决策**。
 > 预测目标为 Sepsis-3 surrogate（急性生理恶化风险），不含感染信号，非严格临床 Sepsis-3 onset。
@@ -52,7 +52,6 @@ predict.py ──┬──► FastAPI /predict          （概率 + 告警分级
 ---
 
 > 🌐 **在线演示**：https://medguard-web.app.workbuddy.host/?sharecode=GJP2CCR676 （纯网页版，无需本地环境；滑块交互 + SHAP 解释 + FHIR 报文）
-
 
 ## 3. 快速启动
 
@@ -119,4 +118,3 @@ docs/                        DECISIONS / CARD 评审卡 / 技术报告 / 讲述�
 ---
 
 *详细技术细节见 [TECHNICAL_REPORT.md](TECHNICAL_REPORT.md)；面试讲述见 [INTERVIEW_TALK.md](INTERVIEW_TALK.md)；口径基准见 [VERSION_TALKING_POINTS.md](VERSION_TALKING_POINTS.md)。*
-](https://github.com/zeng514518/decade/edit/main/README.md)
