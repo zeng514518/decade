@@ -1,0 +1,275 @@
+{
+  "question": "M-C11: *_fill 是否主要编码测量强度捷径而非真实生理信号",
+  "dataset": "challenge2019_v2",
+  "scope": "验证集（n=5865），非主测试集，非主评估，非榜单",
+  "split": {
+    "train": 27370,
+    "val": 5865,
+    "test_identity_asserted_only": 5866
+  },
+  "seed": 42,
+  "control_variable": "34 个 *_miss = 观察窗内缺失比例 s.isna().mean()（测量强度代理）",
+  "groups": {
+    "full70": {
+      "n_features": 70,
+      "best_iteration": 234,
+      "AUROC": 0.8158,
+      "AUPRC": 0.3456,
+      "Brier": 0.05,
+      "fill_gain_share": 0.7419,
+      "winmax_gain_share": 0.2443,
+      "miss_gain_share": 0.0,
+      "top10_gain": [
+        [
+          "Lactate_fill",
+          3871.600157260895
+        ],
+        [
+          "Phosphate_fill",
+          3455.1703057289124
+        ],
+        [
+          "FiO2_fill",
+          3390.288294315338
+        ],
+        [
+          "Resp_fill",
+          2377.1408216953278
+        ],
+        [
+          "Calcium_fill",
+          1767.0296001434326
+        ],
+        [
+          "SBP_winmax",
+          1760.5345888137817
+        ],
+        [
+          "Temp_winmax",
+          1709.7989780902863
+        ],
+        [
+          "PTT_fill",
+          1610.5469679832458
+        ],
+        [
+          "BUN_fill",
+          1573.1927943229675
+        ],
+        [
+          "Temp_fill",
+          1527.0091483592987
+        ]
+      ]
+    },
+    "winmax36": {
+      "n_features": 36,
+      "best_iteration": 159,
+      "AUROC": 0.7555,
+      "AUPRC": 0.1959,
+      "Brier": 0.0555,
+      "fill_gain_share": 0.0,
+      "winmax_gain_share": 0.974,
+      "miss_gain_share": 0.0,
+      "top10_gain": [
+        [
+          "FiO2_winmax",
+          5098.81804060936
+        ],
+        [
+          "SBP_winmax",
+          2639.6219153404236
+        ],
+        [
+          "Temp_winmax",
+          2531.1441135406494
+        ],
+        [
+          "Resp_winmax",
+          2463.254758834839
+        ],
+        [
+          "HR_winmax",
+          2154.9784440994263
+        ],
+        [
+          "EtCO2_winmax",
+          2121.57044839859
+        ],
+        [
+          "DBP_winmax",
+          1109.5978367328644
+        ],
+        [
+          "BUN_winmax",
+          1104.4573514461517
+        ],
+        [
+          "Hct_winmax",
+          1018.6473488807678
+        ],
+        [
+          "MAP_winmax",
+          930.5269539356232
+        ]
+      ]
+    },
+    "fill36": {
+      "n_features": 36,
+      "best_iteration": 92,
+      "AUROC": 0.8003,
+      "AUPRC": 0.3135,
+      "Brier": 0.0514,
+      "fill_gain_share": 0.9929,
+      "winmax_gain_share": 0.0,
+      "miss_gain_share": 0.0,
+      "top10_gain": [
+        [
+          "FiO2_fill",
+          3887.9833402633667
+        ],
+        [
+          "Lactate_fill",
+          3507.655014038086
+        ],
+        [
+          "Phosphate_fill",
+          3147.945743560791
+        ],
+        [
+          "Resp_fill",
+          2349.569395542145
+        ],
+        [
+          "SBP_fill",
+          2079.422824859619
+        ],
+        [
+          "Temp_fill",
+          1970.5727586746216
+        ],
+        [
+          "Calcium_fill",
+          1428.403052330017
+        ],
+        [
+          "HR_fill",
+          1404.3686332702637
+        ],
+        [
+          "PTT_fill",
+          1368.1398792266846
+        ],
+        [
+          "BUN_fill",
+          1309.8970308303833
+        ]
+      ]
+    },
+    "miss36": {
+      "n_features": 36,
+      "best_iteration": 38,
+      "AUROC": 0.7016,
+      "AUPRC": 0.1625,
+      "Brier": 0.0568,
+      "fill_gain_share": 0.0,
+      "winmax_gain_share": 0.0,
+      "miss_gain_share": 0.9139,
+      "top10_gain": [
+        [
+          "FiO2_miss",
+          4567.0118770599365
+        ],
+        [
+          "EtCO2_miss",
+          2401.1625204086304
+        ],
+        [
+          "SBP_miss",
+          1365.7500500679016
+        ],
+        [
+          "Temp_miss",
+          1231.0733041763306
+        ],
+        [
+          "Age",
+          980.7909779548645
+        ],
+        [
+          "Lactate_miss",
+          314.0308108329773
+        ],
+        [
+          "PaCO2_miss",
+          310.2279567718506
+        ],
+        [
+          "Calcium_miss",
+          252.45617961883545
+        ],
+        [
+          "Phosphate_miss",
+          240.9050168991089
+        ],
+        [
+          "Gender",
+          236.97522830963135
+        ]
+      ]
+    },
+    "full70_plus_miss": {
+      "n_features": 104,
+      "best_iteration": 140,
+      "AUROC": 0.8151,
+      "AUPRC": 0.3284,
+      "Brier": 0.0506,
+      "fill_gain_share": 0.7439,
+      "winmax_gain_share": 0.1986,
+      "miss_gain_share": 0.0488,
+      "top10_gain": [
+        [
+          "Lactate_fill",
+          3750.793384075165
+        ],
+        [
+          "FiO2_fill",
+          3029.9856748580933
+        ],
+        [
+          "Phosphate_fill",
+          2960.755961894989
+        ],
+        [
+          "Resp_fill",
+          2196.9272050857544
+        ],
+        [
+          "AST_fill",
+          1632.448513507843
+        ],
+        [
+          "Temp_winmax",
+          1424.8536295890808
+        ],
+        [
+          "PTT_fill",
+          1343.701602935791
+        ],
+        [
+          "SBP_winmax",
+          1250.9822425842285
+        ],
+        [
+          "Calcium_fill",
+          1180.6164646148682
+        ],
+        [
+          "BUN_fill",
+          1175.442433834076
+        ]
+      ]
+    }
+  },
+  "seed_note": "所有组同 seed=42、同 MODEL_PARAMS、同早停规则，只有特征集不同"
+}

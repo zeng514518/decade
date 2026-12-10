@@ -1,0 +1,13 @@
+[
+  "hr_mean_6h",
+  "map_mean_6h",
+  "spo2_mean_6h",
+  "temp_max_6h",
+  "rr_mean_6h",
+  "lactate_max_6h",
+  "wbc_mean_6h",
+  "creatinine_mean_6h",
+  "urine_output_6h",
+  "age",
+  "gender"
+]

@@ -1,0 +1,39 @@
+# 虚拟环境
+.venv/
+venv/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 数据（真实患者数据绝不入库/交付）
+data/raw/
+data/processed/
+data/synthetic/*.csv
+# Challenge 2019 真实数据（40336 个 psv + 处理后派生，仅留本机）
+data/challenge2019/raw/
+data/challenge2019/processed/
+data/challenge2019/meta/
+data/challenge2019_v2/processed/
+# Challenge 2019 真实数据版评估产物中的 top-10 假阳性个案明细（含数据集去标识化 subject_id 与逐行特征值），
+# 属个体级样本，仅本机留存、不随投递包外发；合成版同名为合成行索引，不在排除之列。
+models/artifacts/challenge2019/eval/false_positive_review.csv
+models/artifacts/challenge2019_v2/eval/false_positive_review.csv
+
+# 测试缓存
+.pytest_cache/
+
+# 高风险登记簿（本机演示产生，含合成样例标识，不外发）
+reports/highrisk_ledger.json
+
+# 模型产物（feature_list.json / threshold.json 可提交，model.txt 忽略）
+models/artifacts/model.txt
+
+#  notebooks 输出
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+.DS_Store

@@ -1,0 +1,33 @@
+{
+  "warning": "合成数据演示，仅供管线验证，任何指标均无临床意义，不可写进简历结果。",
+  "n_test": 240,
+  "prevalence": 0.1792,
+  "threshold": 0.1547,
+  "AUROC": 0.8678,
+  "AUPRC": 0.5842,
+  "Brier": 0.1126,
+  "brier_decomposition": {
+    "BS": 0.1126,
+    "reliability": 0.0105,
+    "resolution": 0.0441,
+    "uncertainty": 0.1471,
+    "recon_check": 0.1134,
+    "prevalence": 0.1792
+  },
+  "threshold_selection": {
+    "selected_on": "validation",
+    "rule": "max precision subject to sensitivity>=0.80",
+    "seed": 42,
+    "validation_sensitivity": 0.8125,
+    "validation_precision": 0.4194,
+    "validation_n": 244
+  },
+  "false_positive_total": 32,
+  "leakage_audit": {
+    "PASS": 11,
+    "MISSING": 1
+  },
+  "test_index_source": "saved:test_indices.npy",
+  "model_version": "v1.0-synthetic",
+  "seed": 42
+}

@@ -1,0 +1,9 @@
+{
+  "threshold": 0.15465851258237348,
+  "selected_on": "validation",
+  "rule": "max precision subject to sensitivity>=0.80",
+  "seed": 42,
+  "validation_sensitivity": 0.8125,
+  "validation_precision": 0.4194,
+  "validation_n": 244
+}
